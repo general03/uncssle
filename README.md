@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/general03/uncssle/actions/workflows/ci.yml/badge.svg)](https://github.com/general03/uncssle/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/uncssle)](https://www.npmjs.com/package/uncssle)
+[![gzip size](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgeneral03%2Funcssle%2Fbadges%2Fsize.json)](https://cdn.jsdelivr.net/npm/uncssle/dist/uncssle.min.css)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-fe5196)](https://www.conventionalcommits.org/)
 

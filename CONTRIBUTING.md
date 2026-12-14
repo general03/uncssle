@@ -34,6 +34,8 @@ npx playwright install chromium    # browser used by the tests
 | `npm run check`  | runs all of the above, in this order                    |
 
 `npm run check` must pass before you open a pull request. The CI runs it on every pull request.
+After each green build of `main`, the CI also updates the "gzip size" badge of the README
+(file `size.json` on the `badges` branch).
 
 `dist/` is not in git: it is built locally, and before each npm release.
 **Run `npm run build` before you open the demo pages** (`demo/*.html`): they load `../dist/uncssle.css`, so

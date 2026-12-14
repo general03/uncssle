@@ -32,3 +32,48 @@ jobs:
           name: test-results
           path: test-results/
           retention-days: 7
+
+  size-badge:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: size-badge
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - run: node scripts/size.js --badge "$RUNNER_TEMP/size.json"
+
+      - name: Push the badge to the badges branch
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cd "$RUNNER_TEMP"
+          if git ls-remote --exit-code --heads "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" badges; then
+            git -c "http.extraheader=$(git -C "$GITHUB_WORKSPACE" config --get http.https://github.com/.extraheader)" \
+              clone --depth 1 --branch badges "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" badges
+          else
+            git init --initial-branch badges badges
+          fi
+          cp size.json badges/size.json
+          cd badges
+          git add size.json
+          if git diff --cached --quiet; then
+            echo "Size did not change."
+            exit 0
+          fi
+          git commit -m "chore: update size badge to $(node -p 'require("./size.json").message')"
+          git -c "http.extraheader=$(git -C "$GITHUB_WORKSPACE" config --get http.https://github.com/.extraheader)" \
+            push "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" HEAD:badges
