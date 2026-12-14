@@ -1,5 +1,10 @@
 # uncssle
 
+[![CI](https://github.com/general03/uncssle/actions/workflows/ci.yml/badge.svg)](https://github.com/general03/uncssle/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/uncssle)](https://www.npmjs.com/package/uncssle)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-fe5196)](https://www.conventionalcommits.org/)
+
 A light CSS framework with BEM class names and interactive components that need **no JavaScript**.
 
 - **No JavaScript**: menus and other interactive parts use native browser features (Popover API, `<dialog>`…).
