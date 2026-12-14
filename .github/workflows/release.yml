@@ -1,0 +1,47 @@
+name: Release
+
+# Manual only: run it from the "Actions" tab, on the main branch.
+# The next version comes from the commit messages since the last release (Conventional Commits):
+#   fix: / perf:                          -> patch (0.1.0 -> 0.1.1)
+#   feat:                                 -> minor (0.1.0 -> 0.2.0)
+#   feat!: or "BREAKING CHANGE:" footer   -> major (0.1.0 -> 1.0.0)
+# Other types (docs, chore, ci…) do not make a release.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # Only the repository owner can release, and only from main.
+    if: github.actor == github.repository_owner && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Add yourself as a required reviewer of this environment in the repository settings.
+    environment: release
+    permissions:
+      contents: write        # push the release commit and the tag
+      issues: write          # comment on the issues closed by the release
+      pull-requests: write   # comment on the pull requests in the release
+      id-token: write        # npm trusted publishing (OIDC) and provenance
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0     # semantic-release reads all commits and tags
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+
+      # The browser version must match the installed @playwright/test version.
+      - run: npx playwright install --with-deps chromium
+
+      - run: npm run check
+
+      - run: npx semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

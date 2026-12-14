@@ -6,5 +6,6 @@
 
 - [ ] `npm run check` passes (lint, build, size, tests)
 - [ ] Demo page and tests added or updated
-- [ ] README and CHANGELOG (`Unreleased`) updated
+- [ ] README updated
+- [ ] Commit messages follow Conventional Commits (they set the next version)
 - [ ] Works with the keyboard, in RTL, and with reduced motion

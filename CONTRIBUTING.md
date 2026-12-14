@@ -101,7 +101,6 @@ stylelint checks these rules (`npm run lint`).
 3. Add a demo page in `demo/`.
 4. Add Playwright tests in `tests/`.
 5. Document the component in the README and update the roadmap.
-6. Add a line to the `Unreleased` section of [CHANGELOG.md](CHANGELOG.md).
 
 ## Commit messages
 
@@ -114,6 +113,33 @@ docs: explain the layer order
 ```
 
 Common types: `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci`, `chore`.
+
+Commit messages are important: **they decide the next version number**, and they become the
+[CHANGELOG](CHANGELOG.md). Do not edit the CHANGELOG by hand.
+
+| Commit                                           | Next version (from 0.1.0) |
+| ------------------------------------------------ | ------------------------- |
+| `fix: …` or `perf: …`                            | 0.1.1 (patch)             |
+| `feat: …`                                        | 0.2.0 (minor)             |
+| `feat!: …`, or a `BREAKING CHANGE:` footer       | 1.0.0 (major)             |
+| `docs:`, `test:`, `refactor:`, `build:`, `ci:`, `chore:` | no release        |
+
+A breaking change is any change that can break a site that uses uncssle: a class, a token or a public setting
+that is renamed or removed, or a change in the expected HTML.
+
+## Releases
+
+Only the maintainer makes releases. The **Release** workflow (`.github/workflows/release.yml`) is started by
+hand from the GitHub "Actions" tab, on `main`. It uses [semantic-release](https://semantic-release.gitbook.io/)
+to:
+
+1. run `npm run check`;
+2. read the commit messages since the last release and pick the next version;
+3. update `package.json` and `CHANGELOG.md`, commit them, and create the `vX.Y.Z` tag;
+4. publish the package on npm (trusted publishing, with provenance);
+5. create the GitHub release.
+
+If no commit since the last release needs a new version, the workflow does nothing.
 
 ## Pull requests
 
