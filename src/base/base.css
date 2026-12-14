@@ -1,0 +1,38 @@
+/* Styles for plain HTML elements (no classes). */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 100%;
+    line-height: var(--line-height);
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  a {
+    color: var(--color-primary);
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+    font-size: 0.95em;
+  }
+
+  h1 {
+    font-size: var(--font-size-xl);
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: var(--font-size-l);
+    line-height: 1.3;
+  }
+}

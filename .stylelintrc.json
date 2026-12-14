@@ -1,0 +1,26 @@
+{
+  "extends": [
+    "stylelint-config-standard"
+  ],
+  "rules": {
+    "selector-class-pattern": [
+      "^(o|c|u)-[a-z0-9]+(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+      {
+        "message": "Class does not follow the BEMIT naming rule: (o|c|u)-block[__element][--modifier]"
+      }
+    ],
+    "custom-property-pattern": [
+      "^_?[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      {
+        "message": "Custom property must be kebab-case (the _ prefix is only for private component properties)"
+      }
+    ],
+    "selector-max-specificity": [
+      "0,3,0"
+    ],
+    "selector-max-id": 0,
+    "declaration-no-important": true,
+    "no-descending-specificity": null,
+    "import-notation": "string"
+  }
+}

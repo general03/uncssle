@@ -1,0 +1,55 @@
+/*
+ * Global tokens.
+ * To override one: declare the property again on :root in your own CSS (outside any layer).
+ */
+@layer settings {
+  :root {
+    color-scheme: light dark;
+
+    /* Colors */
+    --color-bg: light-dark(#fff, #14161a);
+    --color-surface: light-dark(#fff, #1d2026);
+    --color-text: light-dark(#1a1c20, #e9eaee);
+    --color-text-muted: light-dark(#5b6170, #a3a8b5);
+    --color-border: light-dark(#dfe2e8, #343844);
+    --color-primary: light-dark(#2457d6, #7aa2ff);
+    --color-primary-contrast: light-dark(#fff, #0d1424);
+    --color-focus: light-dark(#2457d6, #7aa2ff);
+    --color-overlay: rgb(10 12 16 / 55%);
+
+    /* Typography */
+    --font-sans: system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", menlo, consolas, monospace;
+    --font-size-s: 0.875rem;
+    --font-size-m: 1rem;
+    --font-size-l: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    --font-size-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+    --line-height: 1.6;
+
+    /* Spacing */
+    --space-2xs: 0.25rem;
+    --space-xs: 0.5rem;
+    --space-s: 0.75rem;
+    --space-m: 1rem;
+    --space-l: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+
+    /* Shapes */
+    --radius-s: 0.25rem;
+    --radius-m: 0.5rem;
+    --border-width: 1px;
+    --shadow-l: 0 1rem 2.5rem rgb(0 0 0 / 25%);
+
+    /* Motion */
+    --duration-fast: 150ms;
+    --duration-m: 300ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Layout */
+    --container-max: 72rem;
+    --container-gutter: var(--space-m);
+    --focus-ring: 2px solid var(--color-focus);
+    --focus-offset: 2px;
+  }
+}

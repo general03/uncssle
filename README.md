@@ -1,0 +1,235 @@
+# uncssle
+
+A light CSS framework with BEM class names and interactive components that need **no JavaScript**.
+
+- **No JavaScript**: menus and other interactive parts use native browser features (Popover API, `<dialog>`…).
+- **Small**: about 2 KB gzip.
+- **Easy to override**: everything lives in cascade layers, so your own CSS always wins, with no `!important`.
+- **Light and dark themes** built in, following the user's system setting.
+- **Right-to-left (RTL)** support with no extra code.
+- **Accessible**: keyboard use, visible focus, correct ARIA, reduced motion.
+
+It follows the ITCSS structure of [Tent CSS](https://github.com/sitetent/tentcss), rewritten in modern native CSS.
+
+## Install
+
+**With npm**
+
+```bash
+npm install uncssle
+```
+
+Then load it in the way that fits your project:
+
+```css
+/* In your CSS, with a bundler (Vite, webpack, Parcel…) */
+@import "uncssle";
+```
+
+```js
+// In your JavaScript entry file, with a bundler
+import "uncssle/min";
+```
+
+```html
+<!-- Without a bundler -->
+<link rel="stylesheet" href="node_modules/uncssle/dist/uncssle.min.css">
+```
+
+**With a CDN**
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uncssle@0.1/dist/uncssle.min.css">
+```
+
+**Files**
+
+| File                     | Use it for                       |
+| ------------------------ | -------------------------------- |
+| `dist/uncssle.min.css`   | production (minified)            |
+| `dist/uncssle.css`       | development (readable)           |
+
+## Quick start
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uncssle@0.1/dist/uncssle.min.css">
+</head>
+<body>
+  <header class="o-container">
+    <nav class="c-nav" aria-label="Main">…</nav>
+  </header>
+  <main class="o-container">
+    <h1>Hello</h1>
+  </main>
+</body>
+</html>
+```
+
+Plain HTML elements (headings, links, code…) get clean default styles with no class.
+The full `c-nav` HTML is in the [Components](#components) section.
+
+## Customize
+
+uncssle puts all its CSS in cascade layers. **Any CSS you write outside a layer wins over uncssle**,
+whatever the selector. You never need `!important`.
+
+**Change a global token**: declare it again on `:root` in your own CSS.
+
+```css
+:root {
+  --color-primary: light-dark(#c2185b, #f48fb1);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --container-max: 80rem;
+}
+```
+
+Main tokens:
+
+| Group       | Tokens                                                                                    |
+| ----------- | ----------------------------------------------------------------------------------------- |
+| Colors      | `--color-bg`, `--color-surface`, `--color-text`, `--color-text-muted`, `--color-border`, `--color-primary`, `--color-primary-contrast`, `--color-focus`, `--color-overlay` |
+| Typography  | `--font-sans`, `--font-mono`, `--font-size-s` to `--font-size-xl`, `--line-height`         |
+| Spacing     | `--space-2xs` to `--space-2xl`                                                             |
+| Shapes      | `--radius-s`, `--radius-m`, `--border-width`, `--shadow-l`                                 |
+| Motion      | `--duration-fast`, `--duration-m`, `--ease-out`                                            |
+| Layout      | `--container-max`, `--container-gutter`, `--focus-ring`, `--focus-offset`                  |
+
+Colors use `light-dark()`: the first value is for the light theme, the second for the dark theme.
+
+**Change one component**: set its public settings on the element, or on a parent.
+
+```css
+.c-nav {
+  --c-nav-drawer-size: 24rem;
+}
+```
+
+Custom properties that start with `--_` are private. Do not use them: they can change in any version.
+
+## Class names
+
+uncssle uses the **BEM** syntax (Block, Element, Modifier) for all its class names.
+BEM splits the interface into independent pieces with clear names:
+
+| Part         | What it is                                     | Syntax               | Example                  |
+| ------------ | ---------------------------------------------- | -------------------- | ------------------------ |
+| **Block**    | a piece of UI that makes sense on its own      | `block`              | `c-nav`                  |
+| **Element**  | a part of a block, with no meaning outside it  | `block__element`     | `c-nav__link`            |
+| **Modifier** | a variant of a block or an element             | `block--modifier`    | `c-nav--start`           |
+
+```html
+<nav class="c-nav c-nav--start">
+  <a class="c-nav__link" href="/">Home</a>
+</nav>
+```
+
+Why BEM:
+- each class has one flat selector, so specificity stays low and the same everywhere;
+- the class name tells you which block an element belongs to;
+- blocks do not depend on each other, so you can move or reuse them safely.
+
+Each block has a prefix that tells you what kind of class it is (this mix of BEM and ITCSS is often called BEMIT):
+
+| Prefix | Kind       | What it does                              |
+| ------ | ---------- | ----------------------------------------- |
+| `o-`   | object     | layout only, no visual style              |
+| `c-`   | component  | a piece of UI with its own look           |
+| `u-`   | utility    | one small job, wins over everything else  |
+
+Two rules when you use the classes:
+- always use a modifier **together with its block**: `class="c-nav c-nav--start"`, not `class="c-nav--start"`;
+- states come from the browser (`:popover-open`, `[open]`, `:checked`, `[aria-current]`), so there are no
+  `is-*` classes to add.
+
+Learn more about BEM at [getbem.com](https://getbem.com/).
+
+## Components
+
+### `c-nav`: burger menu with a slide-in drawer
+
+Built on the Popover API. The browser handles opening and closing (button, Esc key, click on the backdrop),
+`aria-expanded`, and moving the focus back to the button.
+
+```html
+<nav class="c-nav" aria-label="Main">
+  <a class="c-nav__brand" href="/">Brand</a>
+  <button class="c-nav__toggle" type="button" popovertarget="nav-main" aria-label="Menu">
+    <span class="c-nav__burger" aria-hidden="true"></span>
+  </button>
+  <div class="c-nav__panel" id="nav-main" popover>
+    <button class="c-nav__close" type="button" popovertarget="nav-main"
+            popovertargetaction="hide" aria-label="Close menu"></button>
+    <ul class="c-nav__list" role="list">
+      <li><a class="c-nav__link" href="/" aria-current="page">Home</a></li>
+    </ul>
+  </div>
+</nav>
+```
+
+| Class / property         | What it does                                              |
+| ------------------------ | --------------------------------------------------------- |
+| `c-nav--start`           | The drawer opens from the start side (left in LTR)        |
+| `--c-nav-drawer-size`    | Drawer width (default `20rem`, never more than `85vw`)    |
+
+Below 48 em: drawer. From 48 em and up: horizontal list, buttons hidden.
+Right-to-left (RTL) works automatically (`:dir(rtl)`).
+
+**Known limits**
+- Each menu needs a unique `id` (for `popovertarget`).
+- If the window grows past 48 em **while** the drawer is open, the drawer stays in the top layer until it is closed (Esc or click).
+
+### `o-container`: centered content with a max width
+
+```html
+<div class="o-container">…</div>
+<div class="o-container o-container--narrow">…</div>
+<div class="o-container o-container--full">…</div>
+```
+
+| Class / property         | What it does                                                    |
+| ------------------------ | --------------------------------------------------------------- |
+| `o-container--narrow`    | Max width `45rem`, good for long text                           |
+| `o-container--full`      | No max width, only the side padding                             |
+| `--o-container-max`      | Max width for one container (default `--container-max`)         |
+| `--o-container-gutter`   | Side padding for one container (default `--container-gutter`)   |
+
+## Utilities
+
+| Class                 | What it does                                                                     |
+| --------------------- | -------------------------------------------------------------------------------- |
+| `u-visually-hidden`   | Hides an element on screen, but screen readers still read it. The element shows again when it gets the focus (useful for "Skip to content" links). |
+
+## Browser support
+
+Chrome/Edge 123+, Firefox 125+, Safari 17.5+ (desktop and iOS).
+Main features used: Popover API, `light-dark()`, `:has()`, `@starting-style` (where it is missing, there is no
+animation, but the component still works).
+
+## Roadmap
+
+- [x] Structure, tokens, reset, `o-container`
+- [x] `c-nav` (burger drawer)
+- [ ] `o-grid`, `o-stack`, `o-cluster`
+- [ ] `c-modal` (`<dialog>` + Invoker Commands)
+- [ ] `c-accordion` (`<details name>`)
+- [ ] `c-card`, `c-btn`, forms
+- [ ] One build per module (`dist/components/nav.css`)
+
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) to set up the project, and follow the
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
+## License
+
+Copyright (C) 2026 RIGAUDIE David
+
+uncssle is released under the [MIT License](LICENSE). You can use it in any project, free or commercial.
+The only rule: keep the copyright notice (the `/*! … */` comment at the top of the CSS files) in your copies.
+
+If you use uncssle, a credit or a link to this repository is appreciated, but not required.

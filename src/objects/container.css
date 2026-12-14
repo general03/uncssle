@@ -1,0 +1,24 @@
+/*
+ * o-container: centers the content and limits its width.
+ *
+ * <div class="o-container">…</div>
+ * <div class="o-container o-container--narrow">…</div>
+ *
+ * Local override: style="--o-container-max: 60rem"
+ */
+@layer objects {
+  .o-container {
+    inline-size: 100%;
+    max-inline-size: var(--o-container-max, var(--container-max));
+    margin-inline: auto;
+    padding-inline: var(--o-container-gutter, var(--container-gutter));
+  }
+
+  .o-container--narrow {
+    --o-container-max: 45rem;
+  }
+
+  .o-container--full {
+    --o-container-max: none;
+  }
+}

@@ -1,0 +1,30 @@
+/*!
+ * uncssle — light CSS framework, BEM, no JavaScript.
+ * Copyright (C) 2026 RIGAUDIE David
+ * MIT License (see LICENSE).
+ */
+
+/*
+ * Layer priority order (weakest first, strongest last).
+ * Any CSS of the host project written outside a layer wins over uncssle.
+ */
+@layer settings, reset, base, objects, components, utilities;
+
+/* 1. Settings: tokens and breakpoints */
+@import "./settings/breakpoints.css";
+@import "./settings/tokens.css";
+
+/* 2. Reset */
+@import "./reset/reset.css";
+
+/* 3. Base: plain HTML elements */
+@import "./base/base.css";
+
+/* 4. Objects: layout only, no visual style */
+@import "./objects/container.css";
+
+/* 5. Components */
+@import "./components/nav.css";
+
+/* 6. Utilities */
+@import "./utilities/visually-hidden.css";

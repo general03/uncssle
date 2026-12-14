@@ -1,0 +1,11 @@
+/*
+ * Breakpoints: the single source of truth.
+ * Browsers do not support @custom-media yet,
+ * so Lightning CSS (--custom-media option) replaces these aliases at build time.
+ */
+@custom-media --bp-sm (width >= 36em);
+@custom-media --bp-md (width >= 48em);
+@custom-media --bp-below-md (width < 48em);
+@custom-media --bp-lg (width >= 64em);
+@custom-media --bp-xl (width >= 80em);
+@custom-media --motion-ok (prefers-reduced-motion: no-preference);

@@ -1,0 +1,7 @@
+# Target: recent "Baseline" browsers.
+# Popover (Baseline 2024) and native light-dark() (Safari 17.5, Chrome 123).
+chrome >= 123
+edge >= 123
+firefox >= 125
+safari >= 17.5
+ios_saf >= 17.5

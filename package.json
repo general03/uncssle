@@ -1,0 +1,54 @@
+{
+  "name": "uncssle",
+  "version": "0.1.0",
+  "description": "Light CSS framework, BEM, no JavaScript.",
+  "license": "MIT",
+  "author": "RIGAUDIE David",
+  "homepage": "https://github.com/general03/uncssle#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/general03/uncssle.git"
+  },
+  "bugs": {
+    "url": "https://github.com/general03/uncssle/issues"
+  },
+  "type": "module",
+  "style": "dist/uncssle.css",
+  "main": "dist/uncssle.css",
+  "exports": {
+    ".": "./dist/uncssle.css",
+    "./min": "./dist/uncssle.min.css",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "keywords": [
+    "css",
+    "framework",
+    "bem",
+    "itcss",
+    "no-js",
+    "popover"
+  ],
+  "scripts": {
+    "build:dev": "lightningcss --bundle --custom-media --browserslist src/uncssle.css -o dist/uncssle.css",
+    "build:min": "lightningcss --bundle --custom-media --browserslist --minify src/uncssle.css -o dist/uncssle.min.css",
+    "build": "npm run build:dev && npm run build:min",
+    "lint": "stylelint \"src/**/*.css\"",
+    "size": "node scripts/size.js",
+    "test": "playwright test",
+    "check": "npm run lint && npm run build && npm run size && npm run test",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "lightningcss-cli": "^1.33.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0"
+  }
+}

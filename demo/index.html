@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>uncssle — c-nav demo</title>
+  <link rel="stylesheet" href="../dist/uncssle.css">
+  <style>
+    /* Styles for this demo page only, not part of the framework */
+    .demo-header { border-block-end: 1px solid var(--color-border); }
+    .demo-main { padding-block: var(--space-2xl); }
+    .demo-main > * + * { margin-block-start: var(--space-m); }
+  </style>
+</head>
+<body>
+  <header class="demo-header">
+    <div class="o-container">
+      <nav class="c-nav" aria-label="Main">
+        <a class="c-nav__brand" href="#">uncssle</a>
+
+        <button class="c-nav__toggle" type="button" popovertarget="nav-main" aria-label="Menu">
+          <span class="c-nav__burger" aria-hidden="true"></span>
+        </button>
+
+        <div class="c-nav__panel" id="nav-main" popover>
+          <button class="c-nav__close" type="button" popovertarget="nav-main"
+                  popovertargetaction="hide" aria-label="Close menu"></button>
+          <ul class="c-nav__list" role="list">
+            <li><a class="c-nav__link" href="#" aria-current="page">Home</a></li>
+            <li><a class="c-nav__link" href="#objects">Objects</a></li>
+            <li><a class="c-nav__link" href="#components">Components</a></li>
+            <li><a class="c-nav__link" href="#docs">Documentation</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="demo-main o-container o-container--narrow">
+    <h1>Burger menu without JavaScript</h1>
+    <p>Make the window narrower than 48&nbsp;em (768&nbsp;px) to see the drawer. Close it with Esc, a click on the backdrop, or the cross button.</p>
+    <p>The drawer uses the Popover API: the browser handles the <code>aria-expanded</code> state, moving the focus back, and closing by itself.</p>
+    <h2 id="rtl">Variant: start side and RTL</h2>
+    <p>Add <code>c-nav--start</code> to open the drawer from the left. With <code>dir="rtl"</code>, the sides swap automatically.</p>
+  </main>
+</body>
+</html>

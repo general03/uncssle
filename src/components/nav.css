@@ -1,0 +1,291 @@
+/*
+ * c-nav: main navigation with a burger menu that opens a drawer. No JavaScript.
+ *
+ * Built on the Popover API (Baseline 2024):
+ *   - the button opens and closes the drawer (popovertarget);
+ *   - Esc or a click outside closes it (light dismiss);
+ *   - the browser sets aria-expanded on the button;
+ *   - focus goes back to the button when the drawer closes.
+ *
+ * Below --bp-md: drawer. From --bp-md and up: horizontal list, buttons hidden.
+ *
+ * <nav class="c-nav" aria-label="Main">
+ *   <a class="c-nav__brand" href="/">Brand</a>
+ *   <button class="c-nav__toggle" type="button" popovertarget="nav-main" aria-label="Menu">
+ *     <span class="c-nav__burger" aria-hidden="true"></span>
+ *   </button>
+ *   <div class="c-nav__panel" id="nav-main" popover>
+ *     <button class="c-nav__close" type="button" popovertarget="nav-main"
+ *             popovertargetaction="hide" aria-label="Close menu"></button>
+ *     <ul class="c-nav__list" role="list">
+ *       <li><a class="c-nav__link" href="/" aria-current="page">Home</a></li>
+ *     </ul>
+ *   </div>
+ * </nav>
+ *
+ * Modifiers:
+ *   c-nav--start   the drawer opens from the start side (left in LTR)
+ *
+ * Settings (custom properties, set them on .c-nav):
+ *   --c-nav-drawer-size   drawer width (default 20rem, never more than 85vw)
+ */
+@layer components {
+  .c-nav {
+    /* Private properties: text direction and the side the drawer opens from */
+    --_dir: 1;
+    --_side: 1;
+    --_offscreen: calc(100% * var(--_dir) * var(--_side));
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    padding-block: var(--space-s);
+  }
+
+  .c-nav:dir(rtl) {
+    --_dir: -1;
+  }
+
+  .c-nav--start {
+    --_side: -1;
+  }
+
+  /* ---------- Brand ---------- */
+
+  .c-nav__brand {
+    font-size: var(--font-size-l);
+    font-weight: 700;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* ---------- Burger button ---------- */
+
+  .c-nav__toggle,
+  .c-nav__close {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-m);
+    background: transparent;
+    color: inherit;
+  }
+
+  .c-nav__burger,
+  .c-nav__burger::before,
+  .c-nav__burger::after {
+    display: block;
+    inline-size: 1.25rem;
+    block-size: 2px;
+    border-radius: 2px;
+    background: currentcolor;
+  }
+
+  .c-nav__burger {
+    position: relative;
+  }
+
+  .c-nav__burger::before,
+  .c-nav__burger::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+  }
+
+  .c-nav__burger::before {
+    translate: 0 -6px;
+  }
+
+  .c-nav__burger::after {
+    translate: 0 6px;
+  }
+
+  /* Burger turns into a cross when the drawer is open */
+  .c-nav:has(:where(.c-nav__panel:popover-open)) .c-nav__burger {
+    background: transparent;
+  }
+
+  .c-nav:has(:where(.c-nav__panel:popover-open)) .c-nav__burger::before {
+    translate: 0;
+    rotate: 45deg;
+  }
+
+  .c-nav:has(:where(.c-nav__panel:popover-open)) .c-nav__burger::after {
+    translate: 0;
+    rotate: -45deg;
+  }
+
+  /* ---------- Close button (cross drawn in CSS) ---------- */
+
+  .c-nav__close {
+    position: relative;
+    display: grid;
+    margin-inline-start: auto;
+    margin-block-end: var(--space-m);
+  }
+
+  .c-nav__close::before,
+  .c-nav__close::after {
+    content: "";
+    grid-area: 1 / 1;
+    inline-size: 1.25rem;
+    block-size: 2px;
+    border-radius: 2px;
+    background: currentcolor;
+    rotate: 45deg;
+  }
+
+  .c-nav__close::after {
+    rotate: -45deg;
+  }
+
+  /* ---------- Drawer (mobile) ---------- */
+
+  .c-nav__panel {
+    /* Undo the browser default styles for [popover] */
+    position: fixed;
+    inset-block: 0;
+    inset-inline: auto 0;
+    inline-size: min(var(--c-nav-drawer-size, 20rem), 85vw);
+    block-size: auto;
+    max-block-size: none;
+    margin: 0;
+    padding: var(--space-m) var(--space-l) var(--space-xl);
+    border: 0;
+    border-inline-start: var(--border-width) solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-l);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    translate: var(--_offscreen) 0;
+  }
+
+  .c-nav--start .c-nav__panel {
+    inset-inline: 0 auto;
+    border-inline-start: 0;
+    border-inline-end: var(--border-width) solid var(--color-border);
+  }
+
+  .c-nav__panel:popover-open {
+    translate: 0 0;
+  }
+
+  .c-nav__panel::backdrop {
+    background-color: transparent;
+  }
+
+  .c-nav__panel:popover-open::backdrop {
+    /* Fallback value: ::backdrop does not inherit custom properties in every browser */
+    background-color: var(--color-overlay, rgb(10 12 16 / 55%));
+  }
+
+  @starting-style {
+    .c-nav__panel:popover-open {
+      translate: var(--_offscreen) 0;
+    }
+
+    .c-nav__panel:popover-open::backdrop {
+      background-color: transparent;
+    }
+  }
+
+  @media (--motion-ok) {
+    .c-nav__panel {
+      transition:
+        translate var(--duration-m) var(--ease-out),
+        display var(--duration-m) allow-discrete,
+        overlay var(--duration-m) allow-discrete;
+    }
+
+    .c-nav__panel::backdrop {
+      transition:
+        background-color var(--duration-m),
+        display var(--duration-m) allow-discrete,
+        overlay var(--duration-m) allow-discrete;
+    }
+
+    .c-nav__burger,
+    .c-nav__burger::before,
+    .c-nav__burger::after {
+      transition:
+        translate var(--duration-fast),
+        rotate var(--duration-fast),
+        background-color var(--duration-fast);
+    }
+  }
+
+  /* Stop page scrolling while the drawer is open */
+  @media (--bp-below-md) {
+    html:has(.c-nav__panel:popover-open) {
+      overflow: hidden;
+    }
+  }
+
+  /* ---------- List and links ---------- */
+
+  .c-nav__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .c-nav__link {
+    display: block;
+    padding: var(--space-s) var(--space-m);
+    border-radius: var(--radius-s);
+    color: inherit;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .c-nav__link:hover {
+    background: color-mix(in oklab, var(--color-primary) 10%, transparent);
+  }
+
+  .c-nav__link[aria-current="page"] {
+    color: var(--color-primary);
+    text-decoration: underline 2px;
+    text-underline-offset: 0.35em;
+  }
+
+  /* ---------- Desktop: horizontal list ---------- */
+
+  @media (--bp-md) {
+    .c-nav__toggle,
+    .c-nav__close {
+      display: none;
+    }
+
+    .c-nav__panel,
+    .c-nav--start .c-nav__panel {
+      display: block;
+      position: static;
+      inset: auto;
+      inline-size: auto;
+      padding: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      overflow: visible;
+      translate: none;
+      transition: none;
+    }
+
+    .c-nav__panel::backdrop {
+      display: none;
+    }
+
+    .c-nav__list {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+}
