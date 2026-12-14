@@ -1,0 +1,139 @@
+/*
+ * c-overlay: a panel shown above the page, centered on a dark backdrop. No JavaScript.
+ *
+ * Built on the Popover API (Baseline 2024):
+ *   - any button with popovertarget opens and closes it;
+ *   - Esc or a click on the backdrop closes it (light dismiss);
+ *   - the browser sets aria-expanded on the button;
+ *   - focus goes back to the button when the overlay closes.
+ *
+ * The page behind is not made inert: this is not a modal dialog.
+ *
+ * <button type="button" popovertarget="overlay-help">Help</button>
+ *
+ * <div class="c-overlay" id="overlay-help" popover role="dialog" aria-labelledby="overlay-help-title">
+ *   <div class="c-overlay__header">
+ *     <h2 class="c-overlay__title" id="overlay-help-title">Help</h2>
+ *     <button class="c-overlay__close" type="button" popovertarget="overlay-help"
+ *             popovertargetaction="hide" aria-label="Close"></button>
+ *   </div>
+ *   <div class="c-overlay__body">…</div>
+ * </div>
+ *
+ * Settings (custom properties, set them on .c-overlay):
+ *   --c-overlay-size   panel width (default 32rem, never more than the screen width minus a margin)
+ */
+@layer components {
+  .c-overlay {
+    /* Undo the browser default styles for [popover] */
+    position: fixed;
+    inset: 0;
+    inline-size: min(var(--c-overlay-size, 32rem), 100% - 2 * var(--space-m));
+    block-size: fit-content;
+    max-block-size: calc(100% - 2 * var(--space-m));
+    margin: auto;
+    padding: var(--space-l);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-m);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-l);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .c-overlay::backdrop {
+    background-color: transparent;
+  }
+
+  .c-overlay:popover-open::backdrop {
+    /* Fallback value: ::backdrop does not inherit custom properties in every browser */
+    background-color: var(--color-overlay, rgb(10 12 16 / 55%));
+  }
+
+  @starting-style {
+    .c-overlay:popover-open {
+      opacity: 0;
+      scale: 0.96;
+    }
+
+    .c-overlay:popover-open::backdrop {
+      background-color: transparent;
+    }
+  }
+
+  @media (--motion-ok) {
+    .c-overlay {
+      transition:
+        opacity var(--duration-m) var(--ease-out),
+        scale var(--duration-m) var(--ease-out),
+        display var(--duration-m) allow-discrete,
+        overlay var(--duration-m) allow-discrete;
+    }
+
+    .c-overlay::backdrop {
+      transition:
+        background-color var(--duration-m),
+        display var(--duration-m) allow-discrete,
+        overlay var(--duration-m) allow-discrete;
+    }
+  }
+
+  /* Stop page scrolling while the overlay is open */
+  html:has(.c-overlay:popover-open) {
+    overflow: hidden;
+  }
+
+  /* ---------- Header ---------- */
+
+  .c-overlay__header {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--space-m);
+    margin-block-end: var(--space-m);
+  }
+
+  .c-overlay__title {
+    margin: 0;
+    font-size: var(--font-size-l);
+    line-height: 1.3;
+  }
+
+  /* ---------- Close button (cross drawn in CSS) ---------- */
+
+  .c-overlay__close {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    margin: calc(-1 * var(--space-xs));
+    padding: 0;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-m);
+    background: transparent;
+    color: inherit;
+  }
+
+  .c-overlay__close::before,
+  .c-overlay__close::after {
+    content: "";
+    grid-area: 1 / 1;
+    inline-size: 1.25rem;
+    block-size: 2px;
+    border-radius: 2px;
+    background: currentcolor;
+    rotate: 45deg;
+  }
+
+  .c-overlay__close::after {
+    rotate: -45deg;
+  }
+
+  /* ---------- Body ---------- */
+
+  .c-overlay__body > * + * {
+    margin-block-start: var(--space-m);
+  }
+}

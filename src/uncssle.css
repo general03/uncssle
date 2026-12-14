@@ -25,6 +25,8 @@
 
 /* 5. Components */
 @import "./components/nav.css";
+@import "./components/overlay.css";
+@import "./components/cookie-banner.css";
 
 /* 6. Utilities */
 @import "./utilities/visually-hidden.css";

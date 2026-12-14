@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>uncssle — c-cookie-banner demo</title>
+  <link rel="stylesheet" href="../dist/uncssle.css">
+  <style>
+    /* Styles for this demo page only, not part of the framework */
+    .demo-main { padding-block: var(--space-2xl); }
+    .demo-main > * + * { margin-block-start: var(--space-m); }
+  </style>
+</head>
+<body>
+  <main class="demo-main o-container o-container--narrow">
+    <h1>Cookie banner without JavaScript</h1>
+    <p>The banner shows on page load. Each button closes it.</p>
+    <p>In this demo the form uses <code>method="dialog"</code>, so the choice is not saved. On a real site, use
+      <code>method="post"</code> so your server can save it.</p>
+  </main>
+
+  <dialog class="c-cookie-banner" open aria-labelledby="cookie-title">
+    <form class="c-cookie-banner__form" method="dialog">
+      <div class="c-cookie-banner__content">
+        <h2 class="c-cookie-banner__title" id="cookie-title">Cookies</h2>
+        <p class="c-cookie-banner__text">We use cookies to measure the audience of this site. <a href="#">Learn more</a></p>
+      </div>
+      <div class="c-cookie-banner__actions">
+        <button class="c-cookie-banner__action" name="consent" value="reject">Reject all</button>
+        <button class="c-cookie-banner__action" name="consent" value="accept">Accept all</button>
+        <a class="c-cookie-banner__link" href="#">Customize</a>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

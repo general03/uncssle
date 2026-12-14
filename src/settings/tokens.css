@@ -15,7 +15,7 @@
     --color-primary: light-dark(#2457d6, #7aa2ff);
     --color-primary-contrast: light-dark(#fff, #0d1424);
     --color-focus: light-dark(#2457d6, #7aa2ff);
-    --color-overlay: rgb(10 12 16 / 55%);
+    --color-overlay: light-dark(rgb(10 12 16 / 55%), rgb(120 126 140 / 40%));
 
     /* Typography */
     --font-sans: system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;

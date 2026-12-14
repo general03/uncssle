@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>uncssle — c-cookie-banner--overlay demo</title>
+  <link rel="stylesheet" href="../dist/uncssle.css">
+  <style>
+    /* Styles for this demo page only, not part of the framework */
+    .demo-main { padding-block: var(--space-2xl); }
+    .demo-main > * + * { margin-block-start: var(--space-m); }
+    .demo-spacer { block-size: 150vh; }
+  </style>
+</head>
+<body>
+  <main class="demo-main o-container o-container--narrow">
+    <h1>Cookie banner with an overlay</h1>
+    <p>A grey veil covers the page. The page cannot be clicked or scrolled until you choose.</p>
+    <p><a href="#page-link-clicked">A link on the page</a></p>
+    <div class="demo-spacer"></div>
+  </main>
+
+  <dialog class="c-cookie-banner c-cookie-banner--overlay" open aria-labelledby="cookie-title">
+    <form class="c-cookie-banner__form" method="dialog">
+      <div class="c-cookie-banner__content">
+        <h2 class="c-cookie-banner__title" id="cookie-title">Cookies</h2>
+        <p class="c-cookie-banner__text">We use cookies to measure the audience of this site. <a href="#">Learn more</a></p>
+      </div>
+      <div class="c-cookie-banner__actions">
+        <button class="c-cookie-banner__action" name="consent" value="reject">Reject all</button>
+        <button class="c-cookie-banner__action" name="consent" value="accept">Accept all</button>
+        <a class="c-cookie-banner__link" href="#">Customize</a>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

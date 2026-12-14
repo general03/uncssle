@@ -17,7 +17,9 @@ src/
 ├── objects/
 │   └── container.css            o-container
 ├── components/
-│   └── nav.css                  c-nav
+│   ├── cookie-banner.css        c-cookie-banner
+│   ├── nav.css                  c-nav
+│   └── overlay.css              c-overlay
 └── utilities/
     └── visually-hidden.css      u-visually-hidden
 ```
@@ -89,6 +91,9 @@ features (Popover API, `<dialog>`, `<details>`, `:checked`), never JavaScript.
 
 - `nav.css`: `c-nav`, a burger menu that opens a drawer on small screens and shows a horizontal list on
   large screens.
+- `overlay.css`: `c-overlay`, a panel centered above the page on a dark backdrop (Popover API).
+- `cookie-banner.css`: `c-cookie-banner`, a cookie consent banner fixed at the bottom of the screen
+  (non-modal `<dialog open>`).
 
 The comment at the top of each component file shows the expected HTML, the modifiers, and the public settings
 (`--c-block-setting` custom properties).

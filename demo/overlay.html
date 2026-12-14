@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>uncssle — c-overlay demo</title>
+  <link rel="stylesheet" href="../dist/uncssle.css">
+  <style>
+    /* Styles for this demo page only, not part of the framework */
+    .demo-main { padding-block: var(--space-2xl); }
+    .demo-main > * + * { margin-block-start: var(--space-m); }
+    .demo-spacer { block-size: 150vh; }
+  </style>
+</head>
+<body>
+  <main class="demo-main o-container o-container--narrow">
+    <h1>Overlay without JavaScript</h1>
+    <p>The button opens a panel above the page. Close it with Esc, a click on the backdrop, or the cross button.</p>
+    <p><button type="button" popovertarget="overlay-demo">Open the overlay</button></p>
+    <div class="demo-spacer"></div>
+  </main>
+
+  <div class="c-overlay" id="overlay-demo" popover role="dialog" aria-labelledby="overlay-demo-title">
+    <div class="c-overlay__header">
+      <h2 class="c-overlay__title" id="overlay-demo-title">About this overlay</h2>
+      <button class="c-overlay__close" type="button" popovertarget="overlay-demo"
+              popovertargetaction="hide" aria-label="Close"></button>
+    </div>
+    <div class="c-overlay__body">
+      <p>It uses the Popover API: the browser handles opening, closing and focus by itself.</p>
+      <p><a href="#">A link inside the overlay</a></p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,155 @@
+/*
+ * c-cookie-banner: a cookie consent banner fixed at the bottom of the screen. No JavaScript.
+ *
+ * It is a non-modal <dialog open>: it shows on page load and the page stays usable.
+ * uncssle only styles the banner. Saving the choice is the job of your site:
+ *   - method="post": your server saves the choice, then stops sending the banner;
+ *   - method="dialog": the buttons only close the banner (useful with your own script, or in a demo).
+ *
+ * <dialog class="c-cookie-banner" open aria-labelledby="cookie-title">
+ *   <form class="c-cookie-banner__form" method="post" action="/cookies">
+ *     <div class="c-cookie-banner__content">
+ *       <h2 class="c-cookie-banner__title" id="cookie-title">Cookies</h2>
+ *       <p class="c-cookie-banner__text">We use cookies to measure the audience. <a href="/privacy">Learn more</a></p>
+ *     </div>
+ *     <div class="c-cookie-banner__actions">
+ *       <button class="c-cookie-banner__action" name="consent" value="reject">Reject all</button>
+ *       <button class="c-cookie-banner__action" name="consent" value="accept">Accept all</button>
+ *       <a class="c-cookie-banner__link" href="/cookies">Customize</a>
+ *     </div>
+ *   </form>
+ * </dialog>
+ *
+ * "Accept" and "Reject" have the same look on purpose: privacy laws (GDPR) ask that refusing is as easy
+ * as accepting.
+ *
+ * Modifiers:
+ *   c-cookie-banner--overlay   a grey veil covers the page, and the page cannot be clicked or scrolled
+ *                              until the user makes a choice
+ *
+ * Settings (custom properties, set them on .c-cookie-banner):
+ *   --c-cookie-banner-size      max width (default 60rem)
+ *   --c-cookie-banner-z-index   stacking order (default 100)
+ */
+@layer components {
+  .c-cookie-banner {
+    /* Undo the browser default styles for <dialog> */
+    position: fixed;
+    inset-block: auto var(--space-m);
+    inset-inline: var(--space-m);
+    z-index: var(--c-cookie-banner-z-index, 100);
+    inline-size: auto;
+    max-inline-size: var(--c-cookie-banner-size, 60rem);
+    margin-inline: auto;
+    padding: var(--space-l);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-m);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-l);
+  }
+
+  @media (--motion-ok) {
+    .c-cookie-banner {
+      transition:
+        opacity var(--duration-m) var(--ease-out),
+        translate var(--duration-m) var(--ease-out);
+    }
+
+    @starting-style {
+      .c-cookie-banner[open] {
+        opacity: 0;
+        translate: 0 1rem;
+      }
+    }
+  }
+
+  /* ---------- Overlay: veil over the page until the user chooses ---------- */
+
+  /*
+   * ::backdrop only exists in the top layer, which needs JavaScript (showModal) to open on page load.
+   * A huge shadow draws the veil instead, and pointer-events stop clicks on the page.
+   * The keyboard can still reach the page: only showModal() makes it inert.
+   */
+  .c-cookie-banner--overlay {
+    box-shadow:
+      var(--shadow-l),
+      0 0 0 100vmax var(--color-overlay);
+  }
+
+  html:has(.c-cookie-banner--overlay[open]) {
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .c-cookie-banner--overlay[open] {
+    pointer-events: auto;
+  }
+
+  /* ---------- Content ---------- */
+
+  .c-cookie-banner__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .c-cookie-banner__title {
+    margin: 0 0 var(--space-2xs);
+    font-size: var(--font-size-m);
+    line-height: 1.3;
+  }
+
+  .c-cookie-banner__text {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+  }
+
+  /* ---------- Actions ---------- */
+
+  .c-cookie-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-s);
+  }
+
+  .c-cookie-banner__action {
+    flex: 1 1 10rem;
+    padding: var(--space-xs) var(--space-m);
+    border: var(--border-width) solid var(--color-primary);
+    border-radius: var(--radius-s);
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+    font-weight: 600;
+  }
+
+  .c-cookie-banner__action:hover {
+    background: color-mix(in oklab, var(--color-primary) 85%, var(--color-text));
+  }
+
+  .c-cookie-banner__link {
+    flex-basis: 100%;
+    text-align: center;
+    font-size: var(--font-size-s);
+  }
+
+  /* ---------- Large screens: text and actions side by side ---------- */
+
+  @media (--bp-md) {
+    .c-cookie-banner__form {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-l);
+    }
+
+    .c-cookie-banner__content {
+      flex: 1;
+    }
+
+    .c-cookie-banner__actions {
+      flex: 0 1 22rem;
+    }
+  }
+}

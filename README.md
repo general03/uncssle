@@ -188,6 +188,86 @@ Right-to-left (RTL) works automatically (`:dir(rtl)`).
 - Each menu needs a unique `id` (for `popovertarget`).
 - If the window grows past 48 em **while** the drawer is open, the drawer stays in the top layer until it is closed (Esc or click).
 
+### `c-overlay`: a panel above the page
+
+A panel centered on a dark backdrop, for help, details or a short form. Built on the Popover API: any button
+with `popovertarget` opens it, and Esc, a click on the backdrop, or the close button closes it. Focus goes back
+to the button that opened it.
+
+```html
+<button type="button" popovertarget="overlay-help">Help</button>
+
+<div class="c-overlay" id="overlay-help" popover role="dialog" aria-labelledby="overlay-help-title">
+  <div class="c-overlay__header">
+    <h2 class="c-overlay__title" id="overlay-help-title">Help</h2>
+    <button class="c-overlay__close" type="button" popovertarget="overlay-help"
+            popovertargetaction="hide" aria-label="Close"></button>
+  </div>
+  <div class="c-overlay__body">…</div>
+</div>
+```
+
+| Class / property         | What it does                                                         |
+| ------------------------ | -------------------------------------------------------------------- |
+| `--c-overlay-size`       | Panel width (default `32rem`, always keeps a margin on small screens) |
+
+Page scrolling stops while the overlay is open.
+
+**Known limits**
+- Each overlay needs a unique `id` (for `popovertarget`).
+- It is not a modal dialog: the page behind is not made inert, so a screen reader can still reach it.
+  Use it for content the user can ignore, not for a choice they must make.
+
+### `c-cookie-banner`: cookie consent banner
+
+A banner fixed at the bottom of the screen. It is a non-modal `<dialog open>`, so it shows on page load
+with no JavaScript and the page stays usable.
+
+```html
+<dialog class="c-cookie-banner" open aria-labelledby="cookie-title">
+  <form class="c-cookie-banner__form" method="post" action="/cookies">
+    <div class="c-cookie-banner__content">
+      <h2 class="c-cookie-banner__title" id="cookie-title">Cookies</h2>
+      <p class="c-cookie-banner__text">We use cookies to measure the audience. <a href="/privacy">Learn more</a></p>
+    </div>
+    <div class="c-cookie-banner__actions">
+      <button class="c-cookie-banner__action" name="consent" value="reject">Reject all</button>
+      <button class="c-cookie-banner__action" name="consent" value="accept">Accept all</button>
+      <a class="c-cookie-banner__link" href="/cookies">Customize</a>
+    </div>
+  </form>
+</dialog>
+```
+
+| Class / property            | What it does                                  |
+| --------------------------- | --------------------------------------------- |
+| `c-cookie-banner--overlay`  | Grey veil over the page until the user chooses (see below) |
+| `--c-cookie-banner-size`    | Max width (default `60rem`)                   |
+| `--c-cookie-banner-z-index` | Stacking order (default `100`)                |
+
+**Saving the choice is your site's job.** uncssle only styles the banner:
+- with `method="post"`, the form sends `consent=accept` or `consent=reject` to your server. The server saves
+  the choice and stops sending the banner;
+- with `method="dialog"`, the buttons only close the banner. Use it with your own script, which reads the
+  choice in the dialog's `returnValue`.
+
+"Accept all" and "Reject all" have the same look on purpose: privacy laws (GDPR) ask that refusing is as easy
+as accepting.
+
+On small screens the buttons are stacked. From 48 em and up, the text and the buttons are side by side.
+
+**With an overlay**: add `c-cookie-banner--overlay` to cover the page with the same grey veil as `c-overlay`.
+The page cannot be clicked or scrolled until the user accepts or rejects.
+
+```html
+<dialog class="c-cookie-banner c-cookie-banner--overlay" open aria-labelledby="cookie-title">…</dialog>
+```
+
+- Without JavaScript, a keyboard user can still reach the page behind with Tab. To make the page fully
+  inert, open the banner with your own script, with `dialog.showModal()` instead of the `open` attribute.
+- Use it only if "Reject all" stays as easy as "Accept all". Blocking the page until the user **accepts**
+  (a "cookie wall") is not allowed in many countries.
+
 ### `o-container`: centered content with a max width
 
 ```html
@@ -220,6 +300,8 @@ animation, but the component still works).
 - [x] Structure, tokens, reset, `o-container`
 - [x] `c-nav` (burger drawer)
 - [ ] `o-grid`, `o-stack`, `o-cluster`
+- [x] `c-overlay` (popover panel with backdrop)
+- [x] `c-cookie-banner` (non-modal `<dialog>`)
 - [ ] `c-modal` (`<dialog>` + Invoker Commands)
 - [ ] `c-accordion` (`<details name>`)
 - [ ] `c-card`, `c-btn`, forms
