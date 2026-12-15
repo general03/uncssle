@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>uncssle — c-btn demo</title>
+  <link rel="stylesheet" href="../dist/uncssle.css">
+  <style>
+    /* Styles for this demo page only, not part of the framework */
+    .demo-main { padding-block: var(--space-2xl); }
+    .demo-main > * + * { margin-block-start: var(--space-m); }
+    .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s); }
+    .demo-icon { inline-size: 1.25rem; block-size: 1.25rem; }
+  </style>
+</head>
+<body>
+  <main class="demo-main o-container o-container--narrow">
+    <h1>Buttons</h1>
+
+    <h2>Variants</h2>
+    <div class="demo-row">
+      <button class="c-btn" type="button" id="btn-default">Save draft</button>
+      <button class="c-btn c-btn--primary" type="button" id="btn-primary">Publish</button>
+      <button class="c-btn c-btn--danger" type="button" id="btn-danger">Delete</button>
+    </div>
+
+    <h2>On a link and on an input</h2>
+    <div class="demo-row">
+      <a class="c-btn" href="#" id="btn-link-element">Read the guide</a>
+      <input class="c-btn c-btn--primary" type="submit" value="Send" id="btn-input">
+    </div>
+
+    <h2>Small and icon</h2>
+    <div class="demo-row">
+      <button class="c-btn c-btn--small" type="button" id="btn-small">Edit</button>
+      <button class="c-btn c-btn--icon" type="button" aria-label="Settings" id="btn-icon">
+        <svg class="demo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+      </button>
+      <button class="c-btn c-btn--icon c-btn--small" type="button" aria-label="More" id="btn-icon-small">…</button>
+    </div>
+
+    <h2>Disabled</h2>
+    <div class="demo-row">
+      <button class="c-btn c-btn--primary" type="button" disabled id="btn-disabled">Publish</button>
+      <a class="c-btn" aria-disabled="true" id="btn-link-disabled">Next page</a>
+    </div>
+
+    <h2>Link look</h2>
+    <p>Changed your mind? <button class="c-btn c-btn--link" type="button" id="btn-as-link">Undo the last change</button>.</p>
+
+    <h2>Right to left</h2>
+    <div class="demo-row" dir="rtl">
+      <button class="c-btn" type="button" id="btn-rtl">
+        <svg class="demo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+        <span>حفظ</span>
+      </button>
+    </div>
+  </main>
+</body>
+</html>

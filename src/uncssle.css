@@ -24,6 +24,7 @@
 @import "./objects/container.css";
 
 /* 5. Components */
+@import "./components/btn.css";
 @import "./components/nav.css";
 @import "./components/overlay.css";
 @import "./components/cookie-banner.css";

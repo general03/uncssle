@@ -98,7 +98,7 @@ Main tokens:
 
 | Group       | Tokens                                                                                    |
 | ----------- | ----------------------------------------------------------------------------------------- |
-| Colors      | `--color-bg`, `--color-surface`, `--color-text`, `--color-text-muted`, `--color-border`, `--color-primary`, `--color-primary-contrast`, `--color-focus`, `--color-overlay` |
+| Colors      | `--color-bg`, `--color-surface`, `--color-text`, `--color-text-muted`, `--color-border`, `--color-primary`, `--color-primary-contrast`, `--color-focus`, `--color-danger`, `--color-overlay` |
 | Typography  | `--font-sans`, `--font-mono`, `--font-size-s` to `--font-size-xl`, `--line-height`         |
 | Spacing     | `--space-2xs` to `--space-2xl`                                                             |
 | Shapes      | `--radius-s`, `--radius-m`, `--border-width`, `--shadow-l`                                 |
@@ -155,6 +155,37 @@ Two rules when you use the classes:
 Learn more about BEM at [getbem.com](https://getbem.com/).
 
 ## Components
+
+### `c-btn`: button
+
+Works on `<button>`, `<a>` and `<input type="submit">`, with the same look on all three.
+
+```html
+<button class="c-btn" type="button">Save draft</button>
+<button class="c-btn c-btn--primary" type="submit">Publish</button>
+<a class="c-btn" href="/help">Help</a>
+<button class="c-btn c-btn--icon" type="button" aria-label="Settings">
+  <svg aria-hidden="true">…</svg>
+</button>
+```
+
+| Class / property  | What it does                                                                 |
+| ----------------- | ---------------------------------------------------------------------------- |
+| `c-btn--primary`  | Main action: filled with `--color-primary`                                   |
+| `c-btn--danger`   | Action that deletes or cannot be undone: text in `--color-danger`            |
+| `c-btn--small`    | Smaller button (2rem high), for dense lists                                  |
+| `c-btn--icon`     | Square button with only an icon. Give it an `aria-label`                     |
+| `c-btn--link`     | Looks like a link, for a button inside a sentence                            |
+| `--c-btn-size`    | Height, and width of `c-btn--icon` (default `2.75rem`, a comfortable touch target) |
+
+Modifiers can be combined: `c-btn c-btn--icon c-btn--small`.
+
+States come from the browser: `:hover`, `:focus-visible` and `:disabled`. A link cannot be disabled: remove its
+`href` and add `aria-disabled="true"`.
+
+**Known limits**
+- `c-btn--small` is 2rem high, below the 2.75rem touch target: keep it for dense lists on large screens.
+- `--c-btn-size` has no effect on `c-btn--small`.
 
 ### `c-nav`: burger menu with a slide-in drawer
 
@@ -305,7 +336,8 @@ animation, but the component still works).
 - [x] `c-cookie-banner` (non-modal `<dialog>`)
 - [ ] `c-modal` (`<dialog>` + Invoker Commands)
 - [ ] `c-accordion` (`<details name>`)
-- [ ] `c-card`, `c-btn`, forms
+- [x] `c-btn` (button)
+- [ ] `c-card`, forms
 - [ ] One build per module (`dist/components/nav.css`)
 
 ## Contributing

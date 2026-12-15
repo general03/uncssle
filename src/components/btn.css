@@ -1,0 +1,135 @@
+/*
+ * c-btn: a button. Works on <button>, <a> and <input type="submit">.
+ *
+ * <button class="c-btn" type="button">Save draft</button>
+ * <button class="c-btn c-btn--primary" type="submit">Publish</button>
+ * <a class="c-btn" href="/help">Help</a>
+ * <button class="c-btn c-btn--icon" type="button" aria-label="Settings">
+ *   <svg aria-hidden="true">…</svg>
+ * </button>
+ *
+ * Modifiers:
+ *   c-btn--primary   main action: filled with the primary color
+ *   c-btn--danger    action that deletes or cannot be undone: danger color
+ *   c-btn--small     smaller button (2rem high), for dense lists
+ *   c-btn--icon      square button with only an icon; give it an aria-label
+ *   c-btn--link      looks like a link (for a button inside text)
+ *
+ * States come from the browser: :hover, :focus-visible, :disabled.
+ * A link cannot be disabled: use aria-disabled="true" (and remove its href).
+ *
+ * Settings (custom properties, set them on .c-btn or on a parent):
+ *   --c-btn-size   button height, and width of c-btn--icon (default 2.75rem, a comfortable touch target)
+ */
+@layer components {
+  .c-btn {
+    --_size: var(--c-btn-size, 2.75rem);
+    --_bg: var(--color-surface);
+    --_color: var(--color-text);
+    --_border: var(--color-border);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-block-size: var(--_size);
+    padding: var(--space-2xs) var(--space-m);
+    border: var(--border-width) solid var(--_border);
+    border-radius: var(--radius-m);
+    background: var(--_bg);
+    color: var(--_color);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .c-btn:hover {
+    --_border: var(--color-primary);
+  }
+
+  .c-btn:disabled,
+  .c-btn[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .c-btn[aria-disabled="true"] {
+    pointer-events: none;
+  }
+
+  .c-btn:disabled:hover {
+    --_border: var(--color-border);
+  }
+
+  @media (--motion-ok) {
+    .c-btn {
+      transition:
+        background-color var(--duration-fast),
+        border-color var(--duration-fast),
+        color var(--duration-fast);
+    }
+  }
+
+  /* ---------- Modifiers ---------- */
+
+  .c-btn--primary {
+    --_bg: var(--color-primary);
+    --_color: var(--color-primary-contrast);
+    --_border: var(--color-primary);
+  }
+
+  .c-btn--primary:hover {
+    --_bg: color-mix(in oklab, var(--color-primary), var(--color-text) 20%);
+    --_border: var(--_bg);
+  }
+
+  .c-btn--primary:disabled:hover {
+    --_bg: var(--color-primary);
+    --_border: var(--color-primary);
+  }
+
+  .c-btn--danger {
+    --_color: var(--color-danger);
+  }
+
+  .c-btn--danger:hover {
+    --_border: var(--color-danger);
+  }
+
+  .c-btn--small {
+    --_size: 2rem;
+
+    padding-inline: var(--space-s);
+    border-radius: var(--radius-s);
+    font-size: var(--font-size-s);
+  }
+
+  .c-btn--icon {
+    inline-size: var(--_size);
+    padding: 0;
+  }
+
+  .c-btn--link {
+    --_bg: transparent;
+    --_color: var(--color-primary);
+    --_border: transparent;
+
+    min-block-size: auto;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    white-space: normal;
+    user-select: auto;
+  }
+
+  .c-btn--link:hover {
+    --_border: transparent;
+
+    text-decoration-thickness: 2px;
+  }
+}

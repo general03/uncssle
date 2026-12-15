@@ -17,6 +17,7 @@ src/
 ├── objects/
 │   └── container.css            o-container
 ├── components/
+│   ├── btn.css                  c-btn
 │   ├── cookie-banner.css        c-cookie-banner
 │   ├── nav.css                  c-nav
 │   └── overlay.css              c-overlay
@@ -89,6 +90,7 @@ centering, gaps, grids.
 Interface pieces with their own look and behavior. One file per component. Interactions use native browser
 features (Popover API, `<dialog>`, `<details>`, `:checked`), never JavaScript.
 
+- `btn.css`: `c-btn`, a button for `<button>`, `<a>` and `<input type="submit">`.
 - `nav.css`: `c-nav`, a burger menu that opens a drawer on small screens and shows a horizontal list on
   large screens.
 - `overlay.css`: `c-overlay`, a panel centered above the page on a dark backdrop (Popover API).
