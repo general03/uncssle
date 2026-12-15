@@ -20,7 +20,8 @@ src/
 │   ├── btn.css                  c-btn
 │   ├── cookie-banner.css        c-cookie-banner
 │   ├── nav.css                  c-nav
-│   └── overlay.css              c-overlay
+│   ├── overlay.css              c-overlay
+│   └── select.css               c-select
 └── utilities/
     └── visually-hidden.css      u-visually-hidden
 ```
@@ -91,6 +92,8 @@ Interface pieces with their own look and behavior. One file per component. Inter
 features (Popover API, `<dialog>`, `<details>`, `:checked`), never JavaScript.
 
 - `btn.css`: `c-btn`, a button for `<button>`, `<a>` and `<input type="submit">`.
+- `select.css`: `c-select`, a drop-down list; a real `<select>`, with a styled list where the browser supports
+  customizable select.
 - `nav.css`: `c-nav`, a burger menu that opens a drawer on small screens and shows a horizontal list on
   large screens.
 - `overlay.css`: `c-overlay`, a panel centered above the page on a dark backdrop (Popover API).

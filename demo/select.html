@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>uncssle — c-select demo</title>
+  <link rel="stylesheet" href="../dist/uncssle.css">
+  <style>
+    /* Styles for this demo page only, not part of the framework */
+    .demo-main { padding-block: var(--space-2xl); }
+    .demo-main > * + * { margin-block-start: var(--space-m); }
+    .demo-field { display: flex; flex-direction: column; gap: var(--space-2xs); max-inline-size: 20rem; }
+  </style>
+</head>
+<body>
+  <main class="demo-main o-container o-container--narrow">
+    <h1>Drop-down list</h1>
+    <p>A real <code>&lt;select&gt;</code>. In Chrome 135 and up, the open list is styled and shows the colored dots.
+       Other browsers show their native list.</p>
+
+    <form class="demo-field" id="form-demo" action="#">
+      <label for="select-color">Project color</label>
+      <select class="c-select" id="select-color" name="color">
+        <button class="c-select__button"><selectedcontent></selectedcontent></button>
+        <option class="c-select__option" value="teal"><span class="c-select__dot" style="--c-select-dot-color: #0f8a7e"></span>Teal</option>
+        <option class="c-select__option" value="purple" selected><span class="c-select__dot" style="--c-select-dot-color: #7c4ddb"></span>Purple</option>
+        <option class="c-select__option" value="orange"><span class="c-select__dot" style="--c-select-dot-color: #e07b24"></span>Orange</option>
+      </select>
+    </form>
+
+    <div class="demo-field">
+      <label for="select-plain">Plain text options</label>
+      <select class="c-select" id="select-plain" name="kind">
+        <option class="c-select__option" value="pro">Work</option>
+        <option class="c-select__option" value="perso">Personal</option>
+      </select>
+    </div>
+
+    <div class="demo-field">
+      <label for="select-required">Required</label>
+      <select class="c-select" id="select-required" name="size" required>
+        <option class="c-select__option" value="">Choose a size</option>
+        <option class="c-select__option" value="s">Small</option>
+        <option class="c-select__option" value="l">Large</option>
+      </select>
+    </div>
+
+    <div class="demo-field">
+      <label for="select-disabled">Disabled</label>
+      <select class="c-select" id="select-disabled" disabled>
+        <option class="c-select__option">Not available</option>
+      </select>
+    </div>
+
+    <div class="demo-field" dir="rtl">
+      <label for="select-rtl">من اليمين إلى اليسار</label>
+      <select class="c-select" id="select-rtl">
+        <option class="c-select__option">الأول</option>
+        <option class="c-select__option">الثاني</option>
+      </select>
+    </div>
+  </main>
+</body>
+</html>
