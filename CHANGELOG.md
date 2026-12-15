@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/general03/uncssle/compare/v0.3.0...v0.4.0) (2026-12-15)
+
+### Features
+
+* add button component ([075d37b](https://github.com/general03/uncssle/commit/075d37b75bc08b5962a336f9a26d31d850a11d36))
+* add list component ([2e2af0b](https://github.com/general03/uncssle/commit/2e2af0bab098fab0d6fcfb7153a570b9d23d983d))
+
 ## [0.3.0](https://github.com/general03/uncssle/compare/v0.2.0...v0.3.0) (2026-12-15)
 
 ### Features
