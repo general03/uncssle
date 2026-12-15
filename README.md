@@ -187,6 +187,38 @@ States come from the browser: `:hover`, `:focus-visible` and `:disabled`. A link
 - `c-btn--small` is 2rem high, below the 2.75rem touch target: keep it for dense lists on large screens.
 - `--c-btn-size` has no effect on `c-btn--small`.
 
+### `c-select`: drop-down list
+
+A real `<select>`: form submission, keyboard and screen readers work as usual, with no JavaScript.
+
+```html
+<select class="c-select" name="color">
+  <button class="c-select__button"><selectedcontent></selectedcontent></button>
+  <option class="c-select__option" value="teal">
+    <span class="c-select__dot" style="--c-select-dot-color: #0f8a7e"></span>Teal
+  </option>
+</select>
+```
+
+In browsers with customizable select (`appearance: base-select`, Chrome 135+), the open list is styled too and
+each option can hold more than text, here a colored dot. Other browsers show their native list, with the text of
+the options only: the select still works. The `<button>` and the dots are optional.
+
+| Class / property         | What it does                                                                    |
+| ------------------------ | ------------------------------------------------------------------------------- |
+| `c-select__button`       | Holds `<selectedcontent>`, which repeats the chosen option (dot included)       |
+| `c-select__option`       | An option of the list                                                           |
+| `c-select__dot`          | A small colored square before the option text                                   |
+| `--c-select-size`        | Height of the closed select (default `2.75rem`, like `c-btn`)                   |
+| `--c-select-dot-color`   | Color of one dot, set on `c-select__dot` (default: the text color)              |
+
+States come from the browser: `:hover`, `:focus-visible`, `:disabled`, `:checked` for the chosen option, and
+`:user-invalid`, which gives a danger border to a `required` select only after the user changed it.
+
+**Known limits**
+- Not made for `multiple` or `size` (list boxes).
+- Without customizable select, the dots are not shown in the list.
+
 ### `c-nav`: burger menu with a slide-in drawer
 
 Built on the Popover API. The browser handles opening and closing (button, Esc key, click on the backdrop),
@@ -337,6 +369,7 @@ animation, but the component still works).
 - [ ] `c-modal` (`<dialog>` + Invoker Commands)
 - [ ] `c-accordion` (`<details name>`)
 - [x] `c-btn` (button)
+- [x] `c-select` (drop-down list, customizable select)
 - [ ] `c-card`, forms
 - [ ] One build per module (`dist/components/nav.css`)
 
