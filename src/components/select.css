@@ -1,0 +1,153 @@
+/*
+ * c-select: a drop-down list. It stays a real <select>: form submission, keyboard and screen readers work
+ * as usual, with no JavaScript.
+ *
+ * <select class="c-select" name="color">
+ *   <button class="c-select__button"><selectedcontent></selectedcontent></button>
+ *   <option class="c-select__option" value="teal">
+ *     <span class="c-select__dot" style="--c-select-dot-color: #0f8a7e"></span>Teal
+ *   </option>
+ * </select>
+ *
+ * In browsers with customizable select (appearance: base-select, Chrome 135+), the list is styled too and
+ * shows the content of each option (here a colored dot). Other browsers show their native list, with the
+ * text of the options only: the select still works. The <button> and the dots are optional.
+ *
+ * States come from the browser: :hover, :focus-visible, :disabled, :user-invalid (after the user
+ * changed a required select), :checked for the chosen option.
+ *
+ * Elements:
+ *   c-select__button   holds <selectedcontent>, which repeats the chosen option (dot included)
+ *   c-select__option   an option of the list
+ *   c-select__dot      a small colored square before the option text
+ *
+ * Settings (custom properties):
+ *   --c-select-size        height of the closed select (default 2.75rem), set on .c-select
+ *   --c-select-dot-color   color of one dot (default: the text color), set on .c-select__dot
+ */
+@layer components {
+  .c-select {
+    --_size: var(--c-select-size, 2.75rem);
+    --_border: var(--color-border);
+    --_arrow-size: 0.3rem;
+    --_arrow-end: var(--space-m);
+
+    min-block-size: var(--_size);
+    max-inline-size: 100%;
+    padding-block: var(--space-2xs);
+    padding-inline: var(--space-s) calc(var(--_arrow-end) + 3 * var(--_arrow-size));
+    border: var(--border-width) solid var(--_border);
+    border-radius: var(--radius-m);
+    color: var(--color-text);
+    font: inherit;
+    line-height: 1.2;
+    cursor: pointer;
+
+    /* Our own arrow (a chevron drawn with two gradients), the same in every browser */
+    appearance: none;
+    background-color: var(--color-surface);
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentcolor 50%),
+      linear-gradient(135deg, currentcolor 50%, transparent 50%);
+    background-position:
+      right calc(var(--_arrow-end) + var(--_arrow-size)) center,
+      right var(--_arrow-end) center;
+    background-size: var(--_arrow-size) var(--_arrow-size);
+    background-repeat: no-repeat;
+  }
+
+  .c-select:dir(rtl) {
+    background-position:
+      left var(--_arrow-end) center,
+      left calc(var(--_arrow-end) + var(--_arrow-size)) center;
+  }
+
+  .c-select:hover {
+    --_border: var(--color-primary);
+  }
+
+  .c-select:user-invalid {
+    --_border: var(--color-danger);
+  }
+
+  .c-select:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .c-select:disabled:hover {
+    --_border: var(--color-border);
+  }
+
+  @media (--motion-ok) {
+    .c-select {
+      transition: border-color var(--duration-fast);
+    }
+  }
+
+  .c-select__dot {
+    display: inline-block;
+    flex-shrink: 0;
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border-radius: var(--radius-s);
+    background: var(--c-select-dot-color, currentcolor);
+  }
+
+  /*
+   * Customizable select. Each rule that uses ::picker() or ::checkmark stays on its own:
+   * a browser that does not know a selector drops the whole rule.
+   */
+  @supports (appearance: base-select) {
+    .c-select {
+      appearance: base-select;
+    }
+
+    .c-select::picker-icon {
+      display: none;
+    }
+
+    .c-select::picker(select) {
+      appearance: base-select;
+      margin-block: var(--space-2xs);
+      padding: var(--space-2xs);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-m);
+      background: var(--color-surface);
+      color: var(--color-text);
+      box-shadow: var(--shadow-l);
+    }
+
+    .c-select__button,
+    .c-select selectedcontent {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-inline-size: 0;
+    }
+
+    .c-select__option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-s);
+      border-radius: var(--radius-s);
+    }
+
+    .c-select__option:hover,
+    .c-select__option:focus-visible {
+      background: color-mix(in oklab, var(--color-primary) 12%, var(--color-surface));
+    }
+
+    .c-select__option:checked {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    /* The check mark goes after the text, so the dots stay lined up */
+    .c-select__option::checkmark {
+      order: 1;
+      margin-inline-start: auto;
+    }
+  }
+}

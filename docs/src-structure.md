@@ -20,7 +20,8 @@ src/
 │   ├── btn.css                  c-btn
 │   ├── cookie-banner.css        c-cookie-banner
 │   ├── nav.css                  c-nav
-│   └── overlay.css              c-overlay
+│   ├── overlay.css              c-overlay
+│   └── select.css               c-select
 └── utilities/
     └── visually-hidden.css      u-visually-hidden
 ```
